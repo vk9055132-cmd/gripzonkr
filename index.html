@@ -28,42 +28,38 @@
     <h1>GripZon<span>Kr</span></h1>
     <div class="info">Нові та б/в шини з Європи • Кривий Ріг, вул. Шулейкіна</div>
 
-    <form id="orderForm" action="https://pipedream.net" method="GET" onsubmit="buildOrder()">
-        <input type="hidden" name="text" id="hiddenMsg" value="">
+    <div class="field">
+        <label>1. Тип техніки:</label>
+        <select id="t1">
+            <option value="Легкова / Позашляховик">Легкова / Позашляховик</option>
+            <option value="Вантажна (TIR)">Вантажна (TIR)</option>
+            <option value="Спецтехніка / Агро">Спецтехніка / Агро</option>
+        </select>
+    </div>
 
-        <div class="field">
-            <label>1. Тип техніки:</label>
-            <select id="t1" onchange="buildOrder()">
-                <option value="Легкова / Позашляховик">Легкова / Позашляховик</option>
-                <option value="Вантажна (TIR)">Вантажна (TIR)</option>
-                <option value="Спецтехніка / Агро">Спецтехніка / Агро</option>
-            </select>
-        </div>
+    <div class="field">
+        <label>2. Стан та сезон:</label>
+        <select id="t2">
+            <option value="Нова - Зима">Нова — Зима</option>
+            <option value="Нова - Літо">Нова — Літо</option>
+            <option value="Нова - Всесезон">Нова — Всесезон</option>
+            <option value="З Європи - Зима">З Європи (б/в) — Зима</option>
+            <option value="З Європи - Літо">З Європи (б/в) — Літо</option>
+            <option value="З Європи - Всесезон">З Європи (б/в) — Всесезон</option>
+        </select>
+    </div>
 
-        <div class="field">
-            <label>2. Стан та сезон:</label>
-            <select id="t2" onchange="buildOrder()">
-                <option value="Нова - Зима">Нова — Зима</option>
-                <option value="Нова - Літо">Нова — Літо</option>
-                <option value="Нова - Всесезон">Нова — Всесезон</option>
-                <option value="З Європи - Зима">З Європи (б/в) — Зима</option>
-                <option value="З Європи - Літо">З Європи (б/в) — Літо</option>
-                <option value="З Європи - Всесезон">З Європи (б/в) — Всесезон</option>
-            </select>
-        </div>
+    <div class="field">
+        <label>3. Вкажіть розмір та кількість (напр. 205/55 R16 - 4 шт):</label>
+        <input type="text" id="t3" placeholder="Введіть розмір...">
+    </div>
 
-        <div class="field">
-            <label>3. Вкажіть розмір та кількість (напр. 205/55 R16 - 4 шт):</label>
-            <input type="text" id="t3" placeholder="Введіть розмір..." oninput="buildOrder()" required>
-        </div>
+    <div class="field">
+        <label>4. Ваш телефон:</label>
+        <input type="tel" id="t4" placeholder="+380...">
+    </div>
 
-        <div class="field">
-            <label>4. Ваш телефон:</label>
-            <input type="tel" id="t4" placeholder="+380..." oninput="buildOrder()" required>
-        </div>
-
-        <button type="submit" class="btn-main">Замовити / Дізнатися ціну</button>
-    </form>
+    <button type="button" class="btn-main" onclick="go()">Замовити / Дізнатися ціну</button>
 
     <div class="links">
         <a href="viber://chat?number=%2B380682081168" class="btn-viber">Чат у Viber</a>
@@ -77,22 +73,22 @@
 </div>
 
 <script>
-    function buildOrder() {
+    function go() {
         var v1 = document.getElementById('t1').value;
         var v2 = document.getElementById('t2').value;
         var v3 = document.getElementById('t3').value;
         var v4 = document.getElementById('t4').value;
 
-        document.getElementById('hiddenMsg').value =
-            "🔥 Замовлення GripZonKr:\n" +
-            "Техніка: " + v1 + "\n" +
-            "Варіант: " + v2 + "\n" +
-            "Розмір: " + v3 + "\n" +
-            "Телефон: " + v4;
+        if (!v3 || !v4) {
+            alert("Вкажіть розмір шин та номер телефону!");
+            return;
+        }
+
+        var msg = "🔥 Замовлення GripZonKr:\nТехніка: " + v1 + "\nВаріант: " + v2 + "\nРозмір: " + v3 + "\nТелефон: " + v4;
+        var host = "https://" + "eos6jwyuiccmjba.m.pipedream.net";
+        window.location.assign(host + "?text=" + encodeURIComponent(msg));
     }
-    buildOrder();
 </script>
 
 </body>
 </html>
-
