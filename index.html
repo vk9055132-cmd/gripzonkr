@@ -20,7 +20,6 @@
         .btn-tg { flex: 1; background: #24a1de; color: #fff; text-align: center; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; }
         .phone-block { text-align: center; margin-top: 18px; padding-top: 15px; border-top: 1px solid #eee; font-size: 14px; }
         .phone-block a { color: #111; font-weight: bold; font-size: 18px; text-decoration: none; }
-        #msgOk { display: none; background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; margin-top: 10px; }
     </style>
 </head>
 <body>
@@ -29,42 +28,38 @@
     <h1>GripZon<span>Kr</span></h1>
     <div class="info">Нові та б/в шини з Європи • Кривий Ріг, вул. Шулейкіна</div>
 
-    <div id="fArea">
-        <div class="field">
-            <label>1. Тип техніки:</label>
-            <select id="t1">
-                <option value="Легкова / Позашляховик">Легкова / Позашляховик</option>
-                <option value="Вантажна (TIR)">Вантажна (TIR)</option>
-                <option value="Спецтехніка / Агро">Спецтехніка / Агро</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label>2. Стан та сезон:</label>
-            <select id="t2">
-                <option value="Нова - Зима">Нова — Зима</option>
-                <option value="Нова - Літо">Нова — Літо</option>
-                <option value="Нова - Всесезон">Нова — Всесезон</option>
-                <option value="З Європи - Зима">З Європи (б/в) — Зима</option>
-                <option value="З Європи - Літо">З Європи (б/в) — Літо</option>
-                <option value="З Європи - Всесезон">З Європи (б/в) — Всесезон</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label>3. Вкажіть розмір та кількість (напр. 205/55 R16 - 4 шт):</label>
-            <input type="text" id="t3" placeholder="Введіть розмір...">
-        </div>
-
-        <div class="field">
-            <label>4. Ваш телефон:</label>
-            <input type="tel" id="t4" placeholder="+380...">
-        </div>
-
-        <button type="button" class="btn-main" id="sendBtn" onclick="sendOrder()">Замовити / Дізнатися ціну</button>
+    <div class="field">
+        <label>1. Тип техніки:</label>
+        <select id="t1">
+            <option value="Легкова / Позашляховик">Легкова / Позашляховик</option>
+            <option value="Вантажна (TIR)">Вантажна (TIR)</option>
+            <option value="Спецтехніка / Агро">Спецтехніка / Агро</option>
+        </select>
     </div>
 
-    <div id="msgOk">✅ Замовлення відправлено у Telegram! Ми скоро зателефонуємо.</div>
+    <div class="field">
+        <label>2. Стан та сезон:</label>
+        <select id="t2">
+            <option value="Нова - Зима">Нова — Зима</option>
+            <option value="Нова - Літо">Нова — Літо</option>
+            <option value="Нова - Всесезон">Нова — Всесезон</option>
+            <option value="З Європи - Зима">З Європи (б/в) — Зима</option>
+            <option value="З Європи - Літо">З Європи (б/в) — Літо</option>
+            <option value="З Європи - Всесезон">З Європи (б/в) — Всесезон</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label>3. Вкажіть розмір та кількість (напр. 205/55 R16 - 4 шт):</label>
+        <input type="text" id="t3" placeholder="Введіть розмір...">
+    </div>
+
+    <div class="field">
+        <label>4. Ваш телефон:</label>
+        <input type="tel" id="t4" placeholder="+380...">
+    </div>
+
+    <button type="button" class="btn-main" onclick="sendOrder()">Замовити / Дізнатися ціну</button>
 
     <div class="links">
         <a href="viber://chat?number=%2B380682081168" class="btn-viber">Чат у Viber</a>
@@ -89,20 +84,8 @@
             return;
         }
 
-        var btn = document.getElementById('sendBtn');
-        btn.disabled = true;
-        btn.innerText = "Відправка...";
-
         var text = "🔥 Замовлення GripZonKr:\nТехніка: " + v1 + "\nВаріант: " + v2 + "\nРозмір: " + v3 + "\nТелефон: " + v4;
-        var url = "https://pipedream.net" + encodeURIComponent(text);
-
-        fetch(url, { mode: "no-cors" }).then(function() {
-            document.getElementById('fArea').style.display = 'none';
-            document.getElementById('msgOk').style.display = 'block';
-        }).catch(function() {
-            document.getElementById('fArea').style.display = 'none';
-            document.getElementById('msgOk').style.display = 'block';
-        });
+        window.location.href = "https://pipedream.net" + encodeURIComponent(text);
     }
 </script>
 
