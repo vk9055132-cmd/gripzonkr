@@ -17,7 +17,7 @@
         .btn-main:hover { background: #e04b00; }
         .links { display: flex; gap: 10px; margin-top: 15px; }
         .btn-viber { flex: 1; background: #7360f2; color: #fff; text-align: center; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; }
-        .btn-tg { flex: 1; background: #24a1de; color: #fff; text-align: center; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
+        .btn-tg { flex: 1; background: #24a1de; color: #fff; text-align: center; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; }
         .phone-block { text-align: center; margin-top: 18px; padding-top: 15px; border-top: 1px solid #eee; font-size: 14px; }
         .phone-block a { color: #111; font-weight: bold; font-size: 18px; text-decoration: none; }
         #msgOk { display: none; background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; margin-top: 10px; }
@@ -61,14 +61,14 @@
             <input type="tel" id="t4" placeholder="+380...">
         </div>
 
-        <button type="button" class="btn-main" id="sendBtn" onclick="sendToBot()">Замовити / Дізнатися ціну</button>
+        <button type="button" class="btn-main" id="sendBtn" onclick="sendOrder()">Замовити / Дізнатися ціну</button>
     </div>
 
     <div id="msgOk">✅ Замовлення відправлено у Telegram! Ми скоро зателефонуємо.</div>
 
     <div class="links">
         <a href="viber://chat?number=%2B380682081168" class="btn-viber">Чат у Viber</a>
-        <a href="tg://resolve?domain=Klymov_Vladyslav" onclick="openTg(event)" class="btn-tg">Чат у Telegram</a>
+        <a href="tg://resolve?domain=Klymov_Vladyslav" class="btn-tg">Чат у Telegram</a>
     </div>
 
     <div class="phone-block">
@@ -78,15 +78,9 @@
 </div>
 
 <script>
-    function openTg(e) {
-        e.preventDefault();
-        window.location.href = "tg://resolve?domain=Klymov_Vladyslav";
-        setTimeout(function() {
-            window.open("https://t.me", "_blank");
-        }, 1000);
-    }
+    var WEBHOOK_URL = "https://pipedream.net";
 
-    function sendToBot() {
+    function sendOrder() {
         var v1 = document.getElementById('t1').value;
         var v2 = document.getElementById('t2').value;
         var v3 = document.getElementById('t3').value;
@@ -102,22 +96,11 @@
         btn.innerText = "Відправка...";
 
         var text = "🔥 Замовлення GripZonKr:\nТехніка: " + v1 + "\nВаріант: " + v2 + "\nРозмір: " + v3 + "\nТелефон: " + v4;
-        var token = "9161080686:AAGXK56VBvN4jLDE3vPLJtg6m5m--fHktUU";
-        var chatId = "767282574";
-        var url = "https://telegram.org" + token + "/sendMessage";
 
-        var formData = new URLSearchParams();
-        formData.append("chat_id", chatId);
-        formData.append("text", text);
-
-        fetch(url, {
+        fetch(WEBHOOK_URL, {
             method: "POST",
-            mode: "no-cors",
-            keepalive: true,
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: formData.toString()
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: text })
         }).then(function() {
             document.getElementById('fArea').style.display = 'none';
             document.getElementById('msgOk').style.display = 'block';
