@@ -78,8 +78,6 @@
 </div>
 
 <script>
-    var WEBHOOK_URL = "https://pipedream.net";
-
     function sendOrder() {
         var v1 = document.getElementById('t1').value;
         var v2 = document.getElementById('t2').value;
@@ -96,12 +94,9 @@
         btn.innerText = "Відправка...";
 
         var text = "🔥 Замовлення GripZonKr:\nТехніка: " + v1 + "\nВаріант: " + v2 + "\nРозмір: " + v3 + "\nТелефон: " + v4;
+        var url = "https://pipedream.net" + encodeURIComponent(text);
 
-        fetch(WEBHOOK_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: text })
-        }).then(function() {
+        fetch(url, { mode: "no-cors" }).then(function() {
             document.getElementById('fArea').style.display = 'none';
             document.getElementById('msgOk').style.display = 'block';
         }).catch(function() {
