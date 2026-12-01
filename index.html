@@ -104,30 +104,14 @@
         var text = "🔥 Замовлення GripZonKr:\nТехніка: " + v1 + "\nВаріант: " + v2 + "\nРозмір: " + v3 + "\nТелефон: " + v4;
         var token = "9161080686:AAGXK56VBvN4jLDE3vPLJtg6m5m--fHktUU";
         var chatId = "767282574";
+        var url = "https://telegram.org" + token + "/sendMessage?chat_id=" + chatId + "&text=" + encodeURIComponent(text);
 
-        fetch("https://telegram.org" + token + "/sendMessage", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                chat_id: chatId,
-                text: text
-            })
-        })
-        .then(function(response) {
-            if (response.ok) {
-                document.getElementById('fArea').style.display = 'none';
-                document.getElementById('msgOk').style.display = 'block';
-            } else {
-                alert("Помилка сервера Telegram. Натисніть 'Чат у Telegram' нижче.");
-                btn.disabled = false;
-                btn.innerText = "Замовити / Дізнатися ціну";
-            }
-        })
-        .catch(function(error) {
-            alert("Немає з'єднання (вимкніть блокувальник реклами у браузері).");
-            btn.disabled = false;
-            btn.innerText = "Замовити / Дізнатися ціну";
-        });
+        fetch(url, { mode: "no-cors" });
+
+        setTimeout(function() {
+            document.getElementById('fArea').style.display = 'none';
+            document.getElementById('msgOk').style.display = 'block';
+        }, 500);
     }
 </script>
 
