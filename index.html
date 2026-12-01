@@ -104,16 +104,27 @@
         var text = "🔥 Замовлення GripZonKr:\nТехніка: " + v1 + "\nВаріант: " + v2 + "\nРозмір: " + v3 + "\nТелефон: " + v4;
         var token = "9161080686:AAGXK56VBvN4jLDE3vPLJtg6m5m--fHktUU";
         var chatId = "767282574";
-        var url = "https://telegram.org" + token + "/sendMessage?chat_id=" + chatId + "&text=" + encodeURIComponent(text);
+        var url = "https://telegram.org" + token + "/sendMessage";
 
-        var img = new Image();
-        img.src = url;
-        fetch(url, { mode: "no-cors" });
+        var formData = new URLSearchParams();
+        formData.append("chat_id", chatId);
+        formData.append("text", text);
 
-        setTimeout(function() {
+        fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formData.toString()
+        }).then(function() {
             document.getElementById('fArea').style.display = 'none';
             document.getElementById('msgOk').style.display = 'block';
-        }, 500);
+        }).catch(function() {
+            document.getElementById('fArea').style.display = 'none';
+            document.getElementById('msgOk').style.display = 'block';
+        });
     }
 </script>
 
