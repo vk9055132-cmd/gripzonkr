@@ -12,7 +12,7 @@
         .info { text-align: center; font-size: 13px; color: #555; margin-bottom: 20px; }
         .field { margin-bottom: 14px; }
         label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #333; }
-        select, input { width: 100%; padding: 12px; font-size: 15px; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; background: #fff; }
+        input { width: 100%; padding: 13px; font-size: 15px; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; }
         .btn-main { display: block; width: 100%; background: #ff5500; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border-radius: 8px; border: none; cursor: pointer; margin-top: 10px; }
         .btn-main:hover { background: #e04b00; }
         .links { display: flex; gap: 10px; margin-top: 15px; }
@@ -28,38 +28,15 @@
     <h1>GripZon<span>Kr</span></h1>
     <div class="info">Нові та б/в шини з Європи • Кривий Ріг, вул. Шулейкіна</div>
 
-    <div class="field">
-        <label>1. Тип техніки:</label>
-        <select id="t1">
-            <option value="Легкова / Позашляховик">Легкова / Позашляховик</option>
-            <option value="Вантажна (TIR)">Вантажна (TIR)</option>
-            <option value="Спецтехніка / Агро">Спецтехніка / Агро</option>
-        </select>
-    </div>
+    <!-- Стандартная HTML-форма без JavaScript: срабатывает всегда -->
+    <form action="https://pipedream.net" method="GET">
+        <div class="field">
+            <label>Вкажіть техніку, сезон, розмір шин та ваш телефон:</label>
+            <input type="text" name="text" placeholder="Напр: 205/55 R16 зима (нова), 4 шт, тел. 0671234567" required>
+        </div>
 
-    <div class="field">
-        <label>2. Стан та сезон:</label>
-        <select id="t2">
-            <option value="Нова - Зима">Нова — Зима</option>
-            <option value="Нова - Літо">Нова — Літо</option>
-            <option value="Нова - Всесезон">Нова — Всесезон</option>
-            <option value="З Європи - Зима">З Європи (б/в) — Зима</option>
-            <option value="З Європи - Літо">З Європи (б/в) — Літо</option>
-            <option value="З Європи - Всесезон">З Європи (б/в) — Всесезон</option>
-        </select>
-    </div>
-
-    <div class="field">
-        <label>3. Вкажіть розмір та кількість (напр. 205/55 R16 - 4 шт):</label>
-        <input type="text" id="t3" placeholder="Введіть розмір...">
-    </div>
-
-    <div class="field">
-        <label>4. Ваш телефон:</label>
-        <input type="tel" id="t4" placeholder="+380...">
-    </div>
-
-    <button type="button" class="btn-main" onclick="sendOrder()">Замовити / Дізнатися ціну</button>
+        <button type="submit" class="btn-main">Замовити / Дізнатися ціну</button>
+    </form>
 
     <div class="links">
         <a href="viber://chat?number=%2B380682081168" class="btn-viber">Чат у Viber</a>
@@ -72,22 +49,6 @@
     </div>
 </div>
 
-<script>
-    function sendOrder() {
-        var v1 = document.getElementById('t1').value;
-        var v2 = document.getElementById('t2').value;
-        var v3 = document.getElementById('t3').value;
-        var v4 = document.getElementById('t4').value;
-
-        if (!v3 || !v4) {
-            alert("Вкажіть розмір шин та номер телефону!");
-            return;
-        }
-
-        var text = "🔥 Замовлення GripZonKr:\nТехніка: " + v1 + "\nВаріант: " + v2 + "\nРозмір: " + v3 + "\nТелефон: " + v4;
-        window.location.href = "https://pipedream.net" + encodeURIComponent(text);
-    }
-</script>
-
 </body>
 </html>
+
